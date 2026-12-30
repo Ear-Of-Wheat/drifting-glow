@@ -1,0 +1,132 @@
+{
+  "id": "act4",
+  "title": "第四幕 · 观星旧台",
+  "assets": {
+    "cover": "assets/scenes/act4/act4_cover.jpg",
+    "terraceDormant": "assets/scenes/act4/act4_terrace_dormant.jpg",
+    "terraceLit": "assets/scenes/act4/act4_terrace_lit.jpg",
+    "study": "assets/scenes/act4/act4_study.jpg",
+    "cloister": "assets/scenes/act4/act4_cloister.jpg",
+    "moonTokens": "assets/items/act4_moon_tokens.png"
+  },
+  "prologue": [
+    "晚班云轨穿过最后一层晚霞，停在了银河垂落的旧露台。",
+    "银蓝色的云海静静翻涌，黄铜浑天仪在星光下沉默了很久。",
+    "抬头看吧，",
+    "那些看似遥远的微光，其实一直都在同一片夜空下。"
+  ],
+  "meteorLines": [
+    "一颗流星悄悄划过银河，仿佛替远方的朋友眨了眨眼。",
+    "许个不急着实现的愿望吧，夜空会替你好好收着。",
+    "听说每一颗落下的流星，都会在某座浮屿的草坡上长出微光。"
+  ],
+  "moonPhaseLines": [
+    "新月如一枚细银钩，把整片深蓝夜空轻轻拢进云海。",
+    "弦月半亮，石廊下的银光刚好照见归途的石阶。",
+    "满月澄明如镜，连远方浮屿上的小小灯塔都清晰可见。"
+  ],
+  "hiddenTokens": [
+    { "id": "new_moon", "label": "新月拓片", "interactionId": "crystal_shelf" },
+    { "id": "crescent_moon", "label": "弦月拓片", "interactionId": "cloister_owl" },
+    { "id": "full_moon", "label": "满月拓片", "interactionId": "stone_table_box" }
+  ],
+  "keepsakes": [
+    {
+      "id": "star_keepsake_01",
+      "label": "观星拾遗 / 01",
+      "title": "泛黄的星轨手稿",
+      "description": "露台石桌上摊开的古老星图卷轴，用金墨仔细画着麦穗座、风灯座与归舟座的连线轨迹。",
+      "assetPath": "assets/keepsakes/act4_keepsake_01.jpg",
+      "journalEntryId": "act4_memory_star_manuscript"
+    },
+    {
+      "id": "star_keepsake_02",
+      "label": "观星拾遗 / 02",
+      "title": "双筒黄铜目镜",
+      "description": "月光石廊长凳铜盒里的复古双筒目镜，镜片映着整片银河，连最遥远的星尘也显得近在咫尺。",
+      "assetPath": "assets/keepsakes/act4_keepsake_02.jpg",
+      "journalEntryId": "act4_memory_brass_eyepiece"
+    },
+    {
+      "id": "star_keepsake_03",
+      "label": "观星拾遗 / 03",
+      "title": "月光八音盒",
+      "description": "穹顶书房里的雕花木质八音盒，盒盖绘着星月夜空。拧紧发条，便有清澈的星夜旋律缓缓流淌。",
+      "assetPath": "assets/keepsakes/act4_keepsake_03.jpg",
+      "journalEntryId": "act4_sketch_music_box"
+    },
+    {
+      "id": "star_keepsake_04",
+      "label": "观星拾遗 / 04",
+      "title": "三枚月相拓片",
+      "description": "新月、弦月与满月三枚黄铜拓片齐聚在观星笔记上，记下了从暮色到深夜的每一次月光流转。",
+      "assetPath": "assets/keepsakes/act4_keepsake_04.jpg",
+      "journalEntryId": "act4_memory_moon_tokens"
+    }
+  ],
+  "journalEntries": [
+    {
+      "id": "act4_sketch_terrace",
+      "type": "sketch",
+      "title": "星轨观星旧台",
+      "description": "圆形浅白石台悬于银蓝云海之上，黄铜浑天仪在星轨点亮的那一刻，将整片夜空连成了温柔的航图。",
+      "unlocked": false,
+      "assetPath": "assets/scenes/act4/act4_terrace_lit.jpg"
+    },
+    {
+      "id": "act4_sketch_music_box",
+      "type": "sketch",
+      "title": "月光八音盒",
+      "description": "穹顶书房柜上的旧木八音盒，铜齿轻拨时连玻璃穹顶外的星光似乎也跟着慢了下来。",
+      "unlocked": false,
+      "assetPath": "assets/keepsakes/act4_keepsake_03.jpg"
+    },
+    {
+      "id": "act4_memory_star_manuscript",
+      "type": "memory",
+      "title": "泛黄的星轨手稿",
+      "description": "石桌上的观星手稿记着三组古老星宿：麦穗、风灯与归舟，它们永远指向回家的方向。",
+      "unlocked": false,
+      "assetPath": "assets/keepsakes/act4_keepsake_01.jpg"
+    },
+    {
+      "id": "act4_memory_brass_eyepiece",
+      "type": "memory",
+      "title": "双筒黄铜目镜",
+      "description": "安静躺在石廊木盒里的双筒目镜，镜筒边缘留着长久握持的温润包浆。",
+      "unlocked": false,
+      "assetPath": "assets/keepsakes/act4_keepsake_02.jpg"
+    },
+    {
+      "id": "act4_memory_moon_tokens",
+      "type": "memory",
+      "title": "三枚月相拓片",
+      "description": "新月、弦月、满月——三枚黄铜月相拓片收齐，银辉在书页间轻轻荡漾。",
+      "unlocked": false,
+      "assetPath": "assets/keepsakes/act4_keepsake_04.jpg"
+    },
+    {
+      "id": "act4_sound_musicbox",
+      "type": "sound",
+      "title": "八音盒星夜曲",
+      "description": "温柔清澈的复古八音盒星空旋律，像落在穹顶玻璃上的一串银色星露。",
+      "unlocked": false,
+      "assetPath": "assets/keepsakes/act4_keepsake_03.jpg"
+    },
+    {
+      "id": "act4_sound_armillary",
+      "type": "sound",
+      "title": "浑天仪星轨共鸣",
+      "description": "三层黄铜星环精准咬合时响起的空灵天体和声，整片银河随之缓缓点亮。",
+      "unlocked": false,
+      "assetPath": "assets/scenes/act4/act4_terrace_lit.jpg"
+    }
+  ],
+  "postcard": {
+    "frontImage": "assets/scenes/act4/postcard_act4.jpg",
+    "title": "观星旧台 · 拾星夜",
+    "defaultMessage": "抬头看吧，那些看似遥远的微光，其实一直都在同一片夜空下。",
+    "postmark": "观星旧台 · 拾星夜",
+    "signature": "麦穗"
+  }
+}

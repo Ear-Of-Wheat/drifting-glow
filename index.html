@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#201c26" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link rel="manifest" href="./manifest.json" />
+    <link rel="icon" type="image/png" href="./assets/characters/maisui/lantern.png" />
+    <title>微光拾遗 · Drifting Glow</title>
+  </head>
+  <body>
+    <div id="app">
+      <!-- 底层：全屏 PixiJS 水彩画布容器 -->
+      <div id="canvas-layer" aria-hidden="true"></div>
+
+      <!-- 屏幕最外层装饰：双层暖金细线框 + 四角星芒 -->
+      <div class="screen-ornament" aria-hidden="true">
+        <div class="screen-ornament-inner"></div>
+        <span class="ornament-star star-tl">✦</span>
+        <span class="ornament-star star-tr">✦</span>
+        <span class="ornament-star star-bl">✦</span>
+        <span class="ornament-star star-br">✦</span>
+      </div>
+
+      <!-- 上层：独立 HTML/CSS 沉浸式 UI 层 -->
+      <div id="ui-layer">
+        <div id="hud-root"></div>
+        <div id="dialogue-root"></div>
+        <div id="title-root"></div>
+        <div id="prologue-root"></div>
+        <div id="journal-root"></div>
+        <div id="keepsake-root"></div>
+        <div id="postcard-root"></div>
+
+        <!-- 移动端竖屏柔和横屏引导遮罩 -->
+        <div id="portrait-guard" class="portrait-guard" role="dialog" aria-modal="true" aria-label="建议横屏游玩">
+          <div class="portrait-guard-inner">
+            <svg class="portrait-rotate-icon" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <rect x="20" y="10" width="24" height="40" rx="4" stroke="currentColor" stroke-width="2" opacity="0.48" />
+              <rect x="12" y="22" width="40" height="24" rx="4" stroke="currentColor" stroke-width="2.2" />
+              <path d="M46 14 A 16 16 0 0 1 54 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+              <path d="M51 22 L54 25 L56.5 21.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <p class="portrait-guard-text">请将设备横过来，开启这段云海旅程</p>
+          </div>
+          <button id="portrait-continue-btn" type="button" class="portrait-continue-btn">仍要继续</button>
+        </div>
+
+        <div id="viewport-hud" class="viewport-pill" role="status" aria-live="polite">
+          逻辑分辨率 (--x1080)
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

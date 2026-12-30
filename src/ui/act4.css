@@ -1,0 +1,327 @@
+.act4-hotspots {
+  position: absolute;
+  inset: 0;
+  z-index: 17;
+  pointer-events: none;
+}
+
+.act4-hotspots[hidden],
+.act4-hotspot[hidden] {
+  display: none;
+}
+
+.act4-hotspot {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  pointer-events: auto;
+  outline: none;
+}
+
+.act4-glow {
+  position: relative;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fffdf4 0%, #ffe094 58%, rgba(255, 214, 122, 0) 100%);
+  box-shadow:
+    0 0 12px rgba(255, 224, 140, 0.9),
+    0 0 26px rgba(186, 212, 255, 0.45);
+  animation: act4GlowBreathe 2.8s ease-in-out infinite;
+  transition: transform 220ms ease, box-shadow 220ms ease, opacity 220ms ease;
+}
+
+.act4-hotspot.star .act4-glow {
+  background: radial-gradient(circle, #ffffff 0%, #cfe4ff 60%, rgba(190, 216, 255, 0) 100%);
+  box-shadow:
+    0 0 14px rgba(212, 232, 255, 0.95),
+    0 0 28px rgba(170, 206, 255, 0.55);
+}
+
+.act4-hotspot.dimmed .act4-glow {
+  opacity: 0.42;
+}
+
+.act4-ripple {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 230, 162, 0.78);
+  animation: act4RippleSpread 3s ease-out infinite;
+  pointer-events: none;
+}
+
+.act4-hotspot.star .act4-ripple {
+  border-color: rgba(210, 230, 255, 0.75);
+}
+
+.act4-hotspot:is(:hover, :focus-visible) .act4-glow {
+  transform: scale(1.42);
+  opacity: 1;
+}
+
+.act4-hotspot:is(:hover, :focus-visible) .act4-ripple {
+  animation-duration: 1.8s;
+}
+
+@keyframes act4GlowBreathe {
+  0%, 100% {
+    opacity: 0.72;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.18);
+  }
+}
+
+@keyframes act4RippleSpread {
+  0% {
+    opacity: 0.76;
+    transform: scale(0.72);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.9);
+  }
+}
+
+/* ==========================================
+   第四幕三段式光学与天文解谜特写弹窗
+   ========================================== */
+.act4-puzzle {
+  position: fixed;
+  pointer-events: auto;
+  width: min(560px, 94vw);
+  max-height: 92dvh;
+  overflow: auto;
+  padding: 24px clamp(16px, 4vw, 34px) 26px;
+  border: 1.5px solid #c9a157;
+  border-radius: 16px;
+  background: linear-gradient(160deg, #1a2338 0%, #121829 100%);
+  color: #f6ecd7;
+  box-shadow: 0 20px 60px rgba(6, 10, 22, 0.78);
+  text-align: center;
+  font-family: var(--serif-font);
+}
+
+.act4-puzzle::backdrop {
+  background: rgba(8, 12, 24, 0.74);
+  backdrop-filter: blur(5px);
+}
+
+.act4-puzzle h2 {
+  margin: 0 36px 8px;
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  color: #fcebc0;
+}
+
+.act4-puzzle-sub {
+  margin: 0 0 18px;
+  font-size: 14px;
+  color: #c9d2e6;
+}
+
+.act4-puzzle-hint {
+  margin-top: 14px;
+  font-size: 13px;
+  color: #b4c0d8;
+}
+
+.act4-puzzle-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  min-width: 44px;
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+  color: #e4cfa0;
+  font-size: 25px;
+  cursor: pointer;
+}
+
+/* 1. 月光棱镜折射 */
+.act4-optical-bench {
+  width: 100%;
+  margin-bottom: 16px;
+}
+
+.act4-prism-svg {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  border: 1px solid rgba(201, 161, 87, 0.45);
+}
+
+.act4-mirror-btns {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+/* 2. 望远镜寻星连线 */
+.act4-constellation-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.act4-ctab {
+  min-height: 40px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(201, 161, 87, 0.4);
+  background: rgba(255, 250, 236, 0.08);
+  color: #d6deee;
+  font-family: var(--serif-font);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.act4-ctab.active {
+  border-color: #f0ca75;
+  background: rgba(240, 202, 117, 0.22);
+  color: #fff3cf;
+}
+
+.act4-ctab.done {
+  color: #ffe399;
+}
+
+.act4-eyepiece {
+  display: flex;
+  justify-content: center;
+}
+
+.act4-eyepiece-svg {
+  width: min(260px, 68vw);
+  height: auto;
+  filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.55));
+}
+
+/* 3. 浑天仪三环校准 */
+.act4-armillary-wrap {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+
+.act4-armillary-svg {
+  width: min(220px, 58vw);
+  height: auto;
+}
+
+.act4-ring-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.act4-ring-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 12px;
+  border-radius: 10px;
+  background: rgba(255, 250, 238, 0.07);
+  border: 1px solid rgba(201, 161, 87, 0.28);
+  font-size: 14px;
+}
+
+.act4-ring-row.aligned {
+  border-color: #f2cf7e;
+  background: rgba(242, 207, 126, 0.14);
+  color: #fff2c8;
+}
+
+.act4-ring-btns {
+  display: flex;
+  gap: 8px;
+}
+
+[data-postcard='act4'] .postcard-front-overlay {
+  display: none;
+}
+
+[data-postcard='act4'] .postcard-front-img {
+  object-fit: contain;
+  background: #f7eedc;
+}
+
+/* ===== 水彩天文星盘《月光棱镜折射》交互与星尘动效 ===== */
+.act4-optical-bench.astrolabe {
+  padding: 6px;
+  border-radius: 16px;
+  background: radial-gradient(circle at 50% 45%, rgba(44, 62, 108, 0.35), rgba(14, 20, 38, 0.6));
+  box-shadow: inset 0 0 28px rgba(206, 174, 112, 0.14);
+}
+
+.prism-mirror-node {
+  cursor: pointer;
+  outline: none;
+}
+
+.prism-mirror-halo {
+  opacity: 0.42;
+  transition: opacity 200ms ease, stroke-width 200ms ease;
+}
+
+.prism-mirror-node:is(:hover, :focus-visible) .prism-mirror-halo,
+.prism-mirror-node.aligned .prism-mirror-halo {
+  opacity: 0.96;
+  stroke-width: 1.8;
+}
+
+.prism-dust {
+  animation: prismDustFloat 2.2s ease-in-out infinite;
+}
+
+@keyframes prismDustFloat {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.35);
+  }
+}
+
+.act4-prism-hint {
+  margin: 10px 0 0;
+  text-align: center;
+  font-size: 12.5px;
+  letter-spacing: 0.14em;
+  color: rgba(235, 224, 198, 0.78);
+}
+
+.act4-debug-readout {
+  position: fixed;
+  right: 16px;
+  bottom: 48px;
+  z-index: 90;
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: rgba(12, 18, 32, 0.84);
+  border: 1px solid rgba(255, 214, 128, 0.45);
+  color: #ffe8a8;
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 12px;
+  pointer-events: none;
+}

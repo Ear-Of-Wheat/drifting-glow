@@ -1,0 +1,74 @@
+{
+  "id": "act2",
+  "title": "第二幕 · 雨檐书屋",
+  "assets": {
+    "outdoor": "assets/scenes/act2/act2_bg_long.jpg",
+    "cover": "assets/scenes/act2/act2_cover.jpg",
+    "indoor": "assets/scenes/act2/act2_indoor_bookshop.jpg",
+    "books": "assets/items/act2_books.png",
+    "bookmarks": "assets/items/act2_bookmarks.png",
+    "boat": "assets/items/act2_boat.png"
+  },
+  "prologue": [
+    "过了云桥，雨就落下来了。最先听见它的，是书屋外一片松动的青瓦。",
+    "檐下挂着一把收拢的旧伞，伞尖滴答，像有人慢慢翻着书。",
+    "桌上的茶还温着，临雨渡口也留了一盏没点的纸灯。",
+    "进来歇一歇吧。雨停以前，总还有一点时间。"
+  ],
+  "locations": [
+    { "id": "rain_alley", "label": "书屋雨巷" },
+    { "id": "bookshop", "label": "雨檐书屋" },
+    { "id": "rain_ferry", "label": "临雨渡口" }
+  ],
+  "interactions": [
+    { "id": "wet_tiles", "locationId": "rain_alley", "label": "停在青瓦檐下", "dialogue": "雨丝顺着瓦棱分开，两股水到地上又碰在一起。", "journalEntryId": "act2_sound_roof_rain" },
+    { "id": "eaves_cat", "locationId": "rain_alley", "label": "摸摸檐下的小橘猫", "dialogue": "小橘猫把前爪往袖子似的绒毛里收了收，打起轻轻的呼噜。" },
+    { "id": "old_umbrella", "locationId": "rain_alley", "label": "看看旧伞下夹着什么", "dialogue": "伞柄上系着一张借书卡，接过它的时候，指尖只沾了一点雨。", "keepsakeId": "rain_keepsake_01" },
+    { "id": "alley_bookmark", "locationId": "rain_alley", "label": "拾起墙根的书签", "dialogue": "蓝绣球只剩薄薄一层花影，纸背还是干的。", "bookmarkId": "blue_hydrangea" },
+    { "id": "bookshop_door", "locationId": "rain_alley", "label": "推门进书屋", "destinationId": "bookshop", "dialogue": "玻璃风铃响了两声，雨声一下子隔远了。", "journalEntryId": "act2_sketch_bookshop" },
+    { "id": "fogged_window", "locationId": "bookshop", "label": "提灯擦拭雨窗", "dialogue": "窗雾下面依次露出雨滴、茶盏、书页和风灯。" },
+    { "id": "old_shelf", "locationId": "bookshop", "label": "给四本旧书找回位置", "dialogue": "书脊上的小印和窗上的记号一样。" },
+    { "id": "borrow_register", "locationId": "bookshop", "label": "翻开借书登记簿", "dialogue": "最后一行墨迹写着：还书日期，等一场晴。", "keepsakeId": "rain_keepsake_02" },
+    { "id": "corridor_bookmark", "locationId": "rain_ferry", "label": "拾起侧廊栏杆上的书签", "dialogue": "一片枯银杏夹在栏杆与檐柱之间，刚好没被雨打湿。", "bookmarkId": "dry_ginkgo" },
+    { "id": "tea_stove", "locationId": "bookshop", "label": "捧一会儿温茶", "dialogue": "泥炉轻轻响着，青瓷贴着手心慢慢暖起来。", "keepsakeId": "rain_keepsake_03", "journalEntryId": "act2_sound_tea_stove" },
+    { "id": "bookshop_exit", "locationId": "bookshop", "label": "回到檐下", "destinationId": "rain_alley" },
+    { "id": "shelf_bookmark", "locationId": "bookshop", "label": "查看书架旁的旧书堆", "dialogue": "压平的小蕨叶还绿着，叶尖从旧书之间探了出来。", "bookmarkId": "green_fern" },
+    { "id": "paper_boat", "locationId": "rain_ferry", "label": "乘上纸灯小舟", "dialogue": "原来雨小下去的时候，水面也能留住一盏灯。", "journalEntryId": "act2_sketch_paper_boat", "requires": "act2Solved" }
+  ],
+  "hiddenBookmarks": [
+    { "id": "blue_hydrangea", "label": "蓝绣球", "interactionId": "alley_bookmark" },
+    { "id": "dry_ginkgo", "label": "枯银杏", "interactionId": "corridor_bookmark" },
+    { "id": "green_fern", "label": "翠蕨叶", "interactionId": "shelf_bookmark" }
+  ],
+  "keepsakes": [
+    { "id": "rain_keepsake_01", "label": "雨檐拾遗 / 01", "title": "旧伞下的借书卡", "description": "卡角印着伞骨压过的痕迹，有人把没借成的那本书名写在了背面。", "journalEntryId": "act2_memory_library_card", "assetPath": "assets/keepsakes/act2_keepsake_01.jpg" },
+    { "id": "rain_keepsake_02", "label": "雨檐拾遗 / 02", "title": "泛黄借书登记簿", "description": "旧簿上几行名字被雨意洇开，归还一栏还留着一点空白。页脚另记着：先听雨，再温茶；书页翻过，留一盏星灯。", "journalEntryId": "act2_memory_register", "assetPath": "assets/keepsakes/act2_keepsake_02.jpg" },
+    { "id": "rain_keepsake_03", "label": "雨檐拾遗 / 03", "title": "温热青瓷茶盏", "description": "杯口薄薄一圈浅青，喝完最后一口，还能听见炉上水声。", "journalEntryId": "act2_sketch_tea_cup", "assetPath": "assets/keepsakes/act2_keepsake_03.jpg" },
+    { "id": "rain_keepsake_04", "label": "雨檐拾遗 / 04", "title": "三枚压花书签", "description": "蓝绣球、枯银杏和翠蕨叶被一齐夹回书页，三段雨声也在这里碰了头。", "journalEntryId": "act2_memory_pressed_bookmarks", "assetPath": "assets/keepsakes/act2_keepsake_04.jpg" }
+  ],
+  "journalEntries": [
+    { "id": "act2_sketch_bookshop", "type": "sketch", "title": "檐下旧书屋", "description": "青瓦一直铺到窗上方，窗里有一格刚好够坐下读书的灯光。", "unlocked": false },
+    { "id": "act2_sketch_tea_cup", "type": "sketch", "title": "温热青瓷茶盏", "description": "茶热得刚好能捧，杯底有一朵淡淡的釉花。", "unlocked": false },
+    { "id": "act2_sketch_paper_boat", "type": "sketch", "title": "临雨渡口的纸灯小舟", "description": "纸灯从舟肚里亮起来，照见一道慢慢舒开的水纹。", "unlocked": false },
+    { "id": "act2_memory_library_card", "type": "memory", "title": "旧伞下的借书卡", "description": "末行的借期已经看不清了，书名倒还在。", "unlocked": false },
+    { "id": "act2_memory_register", "type": "memory", "title": "泛黄借书登记簿", "description": "雨天的借阅记录最多，书页间有一股很淡的木头味。", "unlocked": false },
+    { "id": "act2_memory_pressed_bookmarks", "type": "memory", "title": "三枚压花书签", "description": "蓝的一枚、黄的一枚、绿的一枚，最后都找到了夹回去的位置。", "unlocked": false },
+    { "id": "act2_sound_roof_rain", "type": "sound", "title": "青瓦听雨", "description": "一滴落在瓦上，一滴落在檐下，两声中间刚好容得下一页书。", "unlocked": false },
+    { "id": "act2_sound_tea_stove", "type": "sound", "title": "茶炉微沸", "description": "水还没滚开，只在茶炉深处悄悄冒着小泡。", "unlocked": false }
+  ],
+  "puzzle": {
+    "clueInteractionId": "fogged_window",
+    "shelfInteractionId": "old_shelf",
+    "bookmarkRewardId": "rain_keepsake_04",
+    "completionFlag": "act2Solved",
+    "completionEffects": ["rain_eases", "paper_boat_lights"],
+    "completionText": "四本书都回到了原位。檐水稀疏下来，渡口的纸灯小舟亮了。"
+  },
+  "postcard": {
+    "frontImage": "assets/scenes/act2/postcard_act2.jpg",
+    "title": "雨檐书屋 · 借一场晴",
+    "defaultMessage": "今天借了一本书，也借了檐下的一场雨。等下次回来，我想坐在同一扇窗旁，把没读完的那一页读完。",
+    "postmark": "雨檐书屋 · 青瓦听雨季",
+    "signature": "麦穗"
+  }
+}

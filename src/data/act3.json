@@ -1,0 +1,128 @@
+{
+  "id": "act3",
+  "title": "第三幕 · 暮云车站",
+  "assets": {
+    "cover": "assets/scenes/act3/act3_cover.jpg",
+    "hall": "assets/scenes/act3/act3_hall.jpg",
+    "platformEmpty": "assets/scenes/act3/act3_platform_empty.jpg",
+    "platformTrain": "assets/scenes/act3/act3_platform_train.jpg",
+    "tower": "assets/scenes/act3/act3_signal_tower.jpg",
+    "carriage": "assets/scenes/act3/act3_train_cabin.jpg",
+    "tickets": "assets/items/act3_tickets.png"
+  },
+  "prologue": [
+    "雨停之后，天边浮起一整片橘粉色的晚霞。",
+    "高架在云海之上的老车站，黄铜挂钟轻轻停在了黄昏之前。",
+    "错过的班次不必追赶，",
+    "下一列驶向晚霞的车，正为你停靠。"
+  ],
+  "broadcastLines": [
+    "「各位旅人，晚霞云海今日微风，请看好随身的风灯与旧车票。」",
+    "「开往观星旧台的晚班云轨，将于 18:45 经由晚霞线缓缓进站。」",
+    "「若赶不上白天的班次也不必着急，黄昏总会替迟到的人留一盏灯。」"
+  ],
+  "hiddenTickets": [
+    { "id": "dusk_ticket", "label": "暮色号 · 站台票", "interactionId": "lost_and_found" },
+    { "id": "breeze_ticket", "label": "晚风号 · 云海快车票", "interactionId": "old_suitcase" },
+    { "id": "starlight_ticket", "label": "星光号 · 夜班票", "interactionId": "track_map" }
+  ],
+  "keepsakes": [
+    {
+      "id": "dusk_keepsake_01",
+      "label": "暮云拾遗 / 01",
+      "title": "星孔旧车票",
+      "description": "黄铜打孔机咔嚓一声，在厚硬纸票角剪出一枚四芒星。对着晚霞举起来，星孔里便装满橘粉色的光。",
+      "assetPath": "assets/keepsakes/act3_keepsake_01.jpg",
+      "journalEntryId": "act3_memory_star_ticket"
+    },
+    {
+      "id": "dusk_keepsake_02",
+      "label": "暮云拾遗 / 02",
+      "title": "停走的黄铜怀表",
+      "description": "静静躺在旧皮箱夹层里的老怀表，指针停在 18:45。表盖内侧刻着一行小字：不必追赶，正好来得及。",
+      "assetPath": "assets/keepsakes/act3_keepsake_02.jpg",
+      "journalEntryId": "act3_memory_pocket_watch"
+    },
+    {
+      "id": "dusk_keepsake_03",
+      "label": "暮云拾遗 / 03",
+      "title": "车厢窗边的晚霞速写",
+      "description": "摊开在丝绒座旁小桌上的速写本，画着铁轨与沉入云海的夕阳。热可可的香气正慢慢漫过纸页。",
+      "assetPath": "assets/keepsakes/act3_keepsake_03.jpg",
+      "journalEntryId": "act3_sketch_sunset_sketchbook"
+    },
+    {
+      "id": "dusk_keepsake_04",
+      "label": "暮云拾遗 / 04",
+      "title": "三枚云轨纪念票根",
+      "description": "暮色号、晚风号与星光号三枚票根并排排开。每一张车票，都曾载着某个不急着赶路的人穿过云海。",
+      "assetPath": "assets/keepsakes/act3_keepsake_04.jpg",
+      "journalEntryId": "act3_memory_three_tickets"
+    }
+  ],
+  "journalEntries": [
+    {
+      "id": "act3_sketch_station",
+      "type": "sketch",
+      "title": "晚霞云轨月台",
+      "description": "铸铁玻璃雨棚在夕阳下泛着旧青铜的光，铁轨沿着橘粉色云海一直弯向远方浮屿。",
+      "unlocked": false,
+      "assetPath": "assets/scenes/act3/act3_platform_empty.jpg"
+    },
+    {
+      "id": "act3_sketch_sunset_sketchbook",
+      "type": "sketch",
+      "title": "车厢窗边的晚霞速写",
+      "description": "摊开在列车窗边的速写本，用浅橘与暮紫留住了云海沉落的最后十分钟。",
+      "unlocked": false,
+      "assetPath": "assets/keepsakes/act3_keepsake_03.jpg"
+    },
+    {
+      "id": "act3_memory_star_ticket",
+      "type": "memory",
+      "title": "星孔旧车票",
+      "description": "麦穗亲手用黄铜打孔机压出的四芒星孔车票，边角带着一丝木窗台的暖意。",
+      "unlocked": false,
+      "assetPath": "assets/keepsakes/act3_keepsake_01.jpg"
+    },
+    {
+      "id": "act3_memory_pocket_watch",
+      "type": "memory",
+      "title": "停走的黄铜怀表",
+      "description": "旧皮箱里的黄铜怀表停在 18:45，像是在替晚班列车守着最温柔的时刻。",
+      "unlocked": false,
+      "assetPath": "assets/keepsakes/act3_keepsake_02.jpg"
+    },
+    {
+      "id": "act3_memory_three_tickets",
+      "type": "memory",
+      "title": "三枚云轨纪念票根",
+      "description": "暮色号、晚风号、星光号——三枚不同年代的云轨票根被麦穗妥帖夹进手账。",
+      "unlocked": false,
+      "assetPath": "assets/keepsakes/act3_keepsake_04.jpg"
+    },
+    {
+      "id": "act3_sound_flap",
+      "type": "sound",
+      "title": "翻牌时刻表",
+      "description": "机械牌面一格格翻落时的清脆咔嗒声，像老车站重新醒来的呼吸。",
+      "unlocked": false,
+      "assetPath": "assets/scenes/act3/act3_hall.jpg"
+    },
+    {
+      "id": "act3_sound_whistle",
+      "type": "sound",
+      "title": "晚班汽笛",
+      "description": "悠远温厚的云端蒸汽鸣笛声，在粉紫晚霞与铁艺雨棚之间缓缓回荡。",
+      "unlocked": false,
+      "assetPath": "assets/scenes/act3/act3_platform_train.jpg"
+    }
+  ],
+  "postcard": {
+    "frontImage": "assets/scenes/act3/postcard_act3.jpg",
+    "title": "暮云车站 · 晚班云轨",
+    "defaultMessage": "错过的班次不必追赶，下一列驶向晚霞的车，正为你停靠。",
+    "postmark": "暮云车站 · 晚班云轨",
+    "signature": "麦穗"
+  }
+}

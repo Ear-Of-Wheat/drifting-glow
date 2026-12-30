@@ -1,0 +1,145 @@
+{
+  "id": "finale",
+  "title": "终幕 · 微光归屿",
+  "creditsLabel": "特别鸣谢 · 首批同行旅人",
+  "creditsNames": "tomato · 桂苑秋 · 执笔绘山河 · Rx · 麦芽糖加菲 · 库拉拉拉拉 · 。 · 寒烟 · 宋瑾",
+  "assets": {
+    "cover": "assets/scenes/finale/finale_cover.jpg",
+    "dock": "assets/scenes/act5/act5_scene1_dock.jpg",
+    "meadow": "assets/scenes/act5/act5_scene2_meadow_path.jpg",
+    "greenhouse": "assets/scenes/act5/act5_scene3_greenhouse.jpg",
+    "pavilionDormant": "assets/scenes/act5/act5_scene4_pavilion_dormant.jpg",
+    "pavilionLit": "assets/scenes/act5/act5_scene5_pavilion_lit.jpg",
+    "petals": "assets/items/act5_petals.png",
+    "guiButterflyLeft": "assets/act5_gui_butterfly_left.png",
+    "guiButterflyBody": "assets/act5_gui_butterfly_body.png",
+    "guiButterflyRight": "assets/act5_gui_butterfly_right.png"
+  },
+  "prologue": [
+    "星光航道在破晓前轻轻靠岸，晨雾里飘来野花与琉璃风铃的微响。",
+    "走过清晨的草坡、雨后的书屋、晚霞的月台与深夜的观星台，",
+    "所有被小心拾起的微光，",
+    "终于在这一缕玫瑰金的朝阳里，缓缓亮成了归途。"
+  ],
+  "epilogueLines": [
+    "有些风景，只有在放慢脚步的时候，才会悄悄走到你眼前。",
+    "我们总以为黑夜很长，却忘了所有的微光，都是在暗处才显得格外明亮。",
+    "这一路遇见的风、停过的脚步、拾起的小小回响，原来都不是偶然。",
+    "所谓归屿，从来不是地图上的终点，而是心里终于亮起一盏不慌不忙的灯。",
+    "天亮了，云海之外还有很长的路。愿你带着这点微光，继续温柔地往前走。"
+  ],
+  "telescopeLines": [
+    "青草旧驿的云桥还在微风里轻轻闪光，小云雀大概已经学会飞过山脊了。",
+    "雨檐书屋的青瓦已经放晴，檐下橘猫正蜷在旧长凳上晒着清晨的太阳。",
+    "暮云车站的云轨安静停在远方云海边，黄铜挂钟记下了那趟温柔的 18:45。",
+    "观星旧台的浑天仪仍在慢慢旋转，把整片昨夜的银河折成了今天的晨光。"
+  ],
+  "fanEasterEggs": {
+    "guiButterfly": "等一朵花慢慢醒来，便有一只沾着桂香与晨露的蝶，替秋天先落在这里。—— 致最早点亮这里的旅人：桂苑秋",
+    "fourMoons": "四枚月相琉璃在晨光里依次亮起，奏出四声清脆空灵的钢片琴音，月白星尘在花房中轻轻散开。",
+    "zhibi": "执一管温柔的笔，便能在方寸纸页间绘出整片浮屿山河。—— 致最早同行至此的旅人：执笔绘山河"
+  },
+  "hiddenPetals": [
+    { "id": "gold_petal", "label": "淡金瓣", "interactionId": "mint_postbox" },
+    { "id": "rose_petal", "label": "玫瑰瓣", "interactionId": "watering_can" },
+    { "id": "mist_petal", "label": "雾蓝瓣", "interactionId": "pavilion_bell" }
+  ],
+  "keepsakes": [
+    {
+      "id": "finale_keepsake_01",
+      "label": "归屿拾遗 / 01",
+      "title": "晨风五音风铃",
+      "description": "悬在渡口花径拱门上的五串琉璃风铃，缀着青叶、雨滴、晚云、星芒与麦穗，替破晓唱出温柔的五声音阶。",
+      "assetPath": "assets/keepsakes/act5_keepsake_01.jpg",
+      "journalEntryId": "act5_sketch_chimes"
+    },
+    {
+      "id": "finale_keepsake_02",
+      "label": "归屿拾遗 / 02",
+      "title": "四季彩绘玻璃花窗",
+      "description": "铸铁温室花房正中的圆形彩窗，三层玻璃环拼合出前四幕的风景；朝阳穿透时，洒下一地虹彩光斑。",
+      "assetPath": "assets/keepsakes/act5_keepsake_02.jpg",
+      "journalEntryId": "act5_sketch_stained_glass"
+    },
+    {
+      "id": "finale_keepsake_03",
+      "label": "归屿拾遗 / 03",
+      "title": "归屿的最后一封信",
+      "description": "薄荷绿旧邮筒里静静躺着一封手写信，信纸带着淡淡的草木香：『你走过的每一步微光，都已平安抵达。』",
+      "assetPath": "assets/keepsakes/act5_keepsake_03.jpg",
+      "journalEntryId": "act5_memory_last_letter"
+    },
+    {
+      "id": "finale_keepsake_04",
+      "label": "归屿拾遗 / 04",
+      "title": "三枚晨露琉璃花瓣",
+      "description": "淡金瓣、玫瑰瓣与雾蓝瓣齐聚掌心，像把整场破晓的朝露与霞光都妥帖收进了手账里。",
+      "assetPath": "assets/keepsakes/act5_keepsake_04.jpg",
+      "journalEntryId": "act5_memory_petals"
+    }
+  ],
+  "journalEntries": [
+    {
+      "id": "act5_sketch_chimes",
+      "type": "sketch",
+      "title": "晨风五音风铃",
+      "description": "浅滩渡口拱门上的五串琉璃风铃，清晨第一阵微风吹过时，雾气随之轻轻散开。",
+      "unlocked": false,
+      "assetPath": "assets/keepsakes/act5_keepsake_01.jpg"
+    },
+    {
+      "id": "act5_sketch_stained_glass",
+      "type": "sketch",
+      "title": "四季彩绘玻璃花窗",
+      "description": "记忆温室花房正中的圆形彩窗，把清晨、雨檐、晚霞与星夜凝成了一束破晓的棱镜光。",
+      "unlocked": false,
+      "assetPath": "assets/keepsakes/act5_keepsake_02.jpg"
+    },
+    {
+      "id": "act5_sketch_dawn_pavilion",
+      "type": "sketch",
+      "title": "重逢之晨 · 归屿钟亭",
+      "description": "朝阳跃出云海的那一刻，水晶灯塔折射出淡金与虹彩光晕，照亮了归屿与远方的每一座浮岛。",
+      "unlocked": false,
+      "assetPath": "assets/scenes/act5/act5_scene5_pavilion_lit.jpg"
+    },
+    {
+      "id": "act5_memory_last_letter",
+      "type": "memory",
+      "title": "归屿的最后一封信",
+      "description": "渡口薄荷绿旧邮筒里留给麦穗的信笺，呼应着最初启程时的青草驿站。",
+      "unlocked": false,
+      "assetPath": "assets/keepsakes/act5_keepsake_03.jpg"
+    },
+    {
+      "id": "act5_memory_petals",
+      "type": "memory",
+      "title": "三枚晨露琉璃花瓣",
+      "description": "淡金、玫瑰与雾蓝三枚琉璃花瓣，见证了从渡口、花房到山顶钟亭的整段破晓漫步。",
+      "unlocked": false,
+      "assetPath": "assets/keepsakes/act5_keepsake_04.jpg"
+    },
+    {
+      "id": "act5_sound_chimes",
+      "type": "sound",
+      "title": "晨风琉璃铃",
+      "description": "五串琉璃风铃在晨雾中齐鸣的清澈五声音阶和弦。",
+      "unlocked": false,
+      "assetPath": "assets/keepsakes/act5_keepsake_01.jpg"
+    },
+    {
+      "id": "act5_sound_dawn",
+      "type": "sound",
+      "title": "破晓微光终曲",
+      "description": "钟亭铜钟轻鸣与水晶灯塔点亮时响起的温柔破晓终曲。",
+      "unlocked": false,
+      "assetPath": "assets/scenes/act5/act5_scene5_pavilion_lit.jpg"
+    }
+  ],
+  "postcard": {
+    "title": "终幕 · 微光归屿",
+    "frontImage": "assets/scenes/finale/postcard_finale.jpg",
+    "signature": "麦穗",
+    "defaultMessage": "天亮了，云海之外还有很长的路。\n愿你带着这一路拾起的微光，继续温柔地往前走。"
+  }
+}

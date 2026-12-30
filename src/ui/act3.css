@@ -1,0 +1,421 @@
+.act3-hotspots {
+  position: absolute;
+  inset: 0;
+  z-index: 17;
+  pointer-events: none;
+}
+
+.act3-hotspots[hidden],
+.act3-hotspot[hidden] {
+  display: none;
+}
+
+.act3-hotspot {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  pointer-events: auto;
+  outline: none;
+}
+
+.act3-glow {
+  position: relative;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fffaf0 0%, #ffda82 58%, rgba(255, 206, 104, 0) 100%);
+  box-shadow:
+    0 0 12px rgba(255, 214, 118, 0.88),
+    0 0 26px rgba(255, 196, 88, 0.48);
+  animation: act3GlowBreathe 2.8s ease-in-out infinite;
+  transition: transform 220ms ease, box-shadow 220ms ease, opacity 220ms ease;
+}
+
+.act3-hotspot.nav .act3-glow {
+  width: 14px;
+  height: 14px;
+  background: radial-gradient(circle, #fffef6 0%, #ffe6a8 60%, rgba(255, 224, 146, 0) 100%);
+}
+
+.act3-hotspot[data-spot='to_platform'] .act3-glow,
+.act3-hotspot[data-spot='to_platform'] .act3-ripple { display: none; }
+
+.act3-hotspot[data-spot='to_platform']::after {
+  content: '→';
+  color: #fff1c5;
+  font: 700 29px / 1 var(--serif-font);
+  text-shadow: 0 1px 3px #492a17, 0 0 4px #492a17, 0 0 12px #ffb052;
+  transition: transform 180ms ease;
+}
+
+.act3-hotspot[data-spot='to_platform']:is(:hover, :focus-visible)::after {
+  transform: translateX(3px);
+}
+
+.act3-hotspot[data-spot='depart_window'] {
+  width: auto;
+  min-width: 44px;
+  height: 46px;
+  padding-inline: 12px;
+  border-radius: 4px;
+  color: #fff4d7;
+  font: 600 clamp(14px, 1.4vw, 19px) / 1 var(--serif-font);
+  letter-spacing: .08em;
+  text-shadow: 0 1px 3px #3e2315, 0 0 6px #3e2315;
+  white-space: nowrap;
+}
+
+.act3-hotspot[data-spot='depart_window']:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+.act3-hotspot[data-spot='birthday_picture']:not(:hover, :focus-visible) {
+  opacity: .58;
+}
+
+.train-birthday-note {
+  position: fixed;
+  pointer-events: auto;
+  width: min(435px, calc(100vw - 36px));
+  max-height: 85dvh;
+  overflow: auto;
+  padding: 32px clamp(19px, 6vw, 40px) 28px;
+  border: 1px solid #b98d60;
+  border-radius: 5px;
+  background: radial-gradient(ellipse at 24% 12%, #fff8e7, #f3e3c8 97%);
+  color: #533825;
+  box-shadow: 0 14px 55px #33211785;
+  font: 500 clamp(14px, 4.2vw, 17px) / 1.75 var(--serif-font);
+}
+
+.train-birthday-note::backdrop { background: #392c276b; }
+.train-birthday-note h2 {
+  margin: 0 55px 18px 0;
+  color: #81523a;
+  font: italic 600 26px / 1.3 Georgia, serif;
+}
+.train-birthday-note p { margin: 0 0 .9em; }
+.train-note-last-line { display: inline-block; margin-top: .25em; }
+.train-note-date {
+  display: block;
+  color: #825b46;
+  font-size: 12px;
+  letter-spacing: .07em;
+  text-align: right;
+}
+
+.train-note-close {
+  position: absolute;
+  inset: 2px 2px auto auto;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: transparent;
+  color: #75503a;
+  cursor: pointer;
+  font: 24px / 1 var(--serif-font);
+}
+
+.train-note-stamp {
+  position: absolute;
+  inset: 30px 47px auto auto;
+  display: grid;
+  place-items: center;
+  width: 39px;
+  height: 39px;
+  border: 1px dashed #a84b3b;
+  border-radius: 50%;
+  transform: rotate(-13deg);
+}
+
+.train-note-stamp span {
+  position: relative;
+  width: 19px;
+  height: 15px;
+  border-radius: 47% 47% 50% 50%;
+  background: radial-gradient(circle at 32% 34%, #d17b55, #ae4e40 78%);
+}
+
+.train-note-stamp span::before {
+  content: '';
+  position: absolute;
+  inset: -3px 2px auto;
+  height: 8px;
+  background: #617450;
+  clip-path: polygon(48% 0, 61% 37%, 100% 20%, 72% 62%, 84% 91%, 50% 73%, 26% 100%, 30% 61%, 4% 31%, 42% 39%);
+}
+
+.act3-hotspot.dimmed .act3-glow {
+  opacity: 0.42;
+}
+
+.act3-ripple {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 226, 152, 0.78);
+  animation: act3RippleSpread 3s ease-out infinite;
+  pointer-events: none;
+}
+
+.act3-hotspot:is(:hover, :focus-visible) .act3-glow {
+  transform: scale(1.4);
+  opacity: 1;
+  box-shadow:
+    0 0 18px rgba(255, 234, 166, 1),
+    0 0 34px rgba(255, 206, 102, 0.76);
+}
+
+.act3-hotspot:is(:hover, :focus-visible) .act3-ripple {
+  border-color: rgba(255, 240, 184, 0.96);
+  animation-duration: 1.8s;
+}
+
+@keyframes act3GlowBreathe {
+  0%, 100% {
+    opacity: 0.74;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.18);
+  }
+}
+
+@keyframes act3RippleSpread {
+  0% {
+    opacity: 0.75;
+    transform: scale(0.72);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.9);
+  }
+}
+
+/* ==========================================
+   第三幕三段式机械解谜特写弹窗
+   ========================================== */
+.act3-puzzle {
+  position: fixed;
+  pointer-events: auto;
+  width: min(560px, 94vw);
+  max-height: 90dvh;
+  overflow: auto;
+  padding: 26px clamp(16px, 4vw, 36px) 28px;
+  border: 1.5px solid #c69a52;
+  border-radius: 16px;
+  background: linear-gradient(160deg, #fbf4e4 0%, #f2e5cb 100%);
+  color: #463523;
+  box-shadow: 0 18px 56px rgba(18, 14, 24, 0.62);
+  text-align: center;
+  font-family: var(--serif-font);
+}
+
+.act3-puzzle::backdrop {
+  background: rgba(22, 18, 30, 0.68);
+  backdrop-filter: blur(4px);
+}
+
+.act3-puzzle h2 {
+  margin: 0 36px 8px;
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+}
+
+.act3-puzzle-sub {
+  margin: 0 0 20px;
+  font-size: 14px;
+  color: #745d43;
+}
+
+.act3-puzzle-hint {
+  margin-top: 18px;
+  font-size: 13px;
+  color: #856c4d;
+  letter-spacing: 0.05em;
+}
+
+.act3-puzzle-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  min-width: 44px;
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+  color: #6b5235;
+  font-size: 25px;
+  cursor: pointer;
+}
+
+/* 1. 机械翻牌时刻表 */
+.act3-flap-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.act3-flap-card {
+  position: relative;
+  min-width: 62px;
+  height: 82px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1.5px solid #594a3a;
+  background: linear-gradient(180deg, #332c28 0%, #26201d 49%, #1c1816 51%, #2d2622 100%);
+  color: #faf0d7;
+  font: 600 32px / 1 Georgia, serif;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(24, 18, 12, 0.25);
+  transition: transform 0.15s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.act3-flap-card.wide {
+  min-width: 118px;
+  font-family: var(--serif-font);
+  font-size: 21px;
+  letter-spacing: 0.14em;
+}
+
+.act3-flap-card.aligned {
+  border-color: #e2b85c;
+  box-shadow: 0 0 14px rgba(235, 190, 92, 0.45), 0 6px 16px rgba(24, 18, 12, 0.25);
+}
+
+.act3-flap-card:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.act3-flap-colon {
+  font: 700 30px / 1 Georgia, serif;
+  color: #6b5235;
+}
+
+/* 2. 黄铜老挂钟 */
+.act3-clock-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.act3-clock-svg {
+  width: 196px;
+  height: 196px;
+  filter: drop-shadow(0 6px 16px rgba(68, 48, 22, 0.2));
+}
+
+.act3-clock-readout {
+  font: 600 26px / 1 Georgia, serif;
+  letter-spacing: 0.14em;
+  color: #5b4122;
+}
+
+.act3-clock-controls {
+  margin-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+/* 3. 三色黄铜道岔拉杆 */
+.act3-levers-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 8px;
+}
+
+.act3-lever-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 8px;
+  border-radius: 12px;
+  border: 1px solid rgba(182, 142, 78, 0.55);
+  background: rgba(255, 250, 238, 0.72);
+  color: #4b3824;
+  font-family: var(--serif-font);
+  cursor: pointer;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.2s ease;
+}
+
+.act3-lever-btn:hover:not(:disabled) {
+  border-color: #c8963e;
+  transform: translateY(-2px);
+}
+
+.act3-lever-lamp {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  opacity: 0.5;
+  transition: opacity 0.25s ease, box-shadow 0.25s ease;
+}
+
+.act3-lever-btn.blue .act3-lever-lamp { background: #4d88c4; }
+.act3-lever-btn.gold .act3-lever-lamp { background: #e0ad42; }
+.act3-lever-btn.green .act3-lever-lamp { background: #5ea373; }
+
+.act3-lever-btn.pulled .act3-lever-lamp {
+  opacity: 1;
+  box-shadow: 0 0 12px currentColor;
+}
+
+.act3-lever-track {
+  position: relative;
+  width: 24px;
+  height: 82px;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #5d4a36, #3b2d20);
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.45);
+}
+
+.act3-lever-knob {
+  position: absolute;
+  left: 50%;
+  top: 8px;
+  width: 34px;
+  height: 22px;
+  border-radius: 8px;
+  transform: translateX(-50%);
+  background: linear-gradient(180deg, #f3d286, #b98534);
+  border: 1px solid #75521d;
+  box-shadow: 0 3px 8px rgba(30, 20, 10, 0.35);
+  transition: top 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.act3-lever-btn.pulled .act3-lever-knob {
+  top: 52px;
+}
+
+.act3-lever-name {
+  font-size: 14px;
+  letter-spacing: 0.08em;
+}
+
+[data-postcard='act3'] .postcard-front-overlay {
+  display: none;
+}
+
+[data-postcard='act3'] .postcard-front-img {
+  object-fit: contain;
+  background: #f7eedc;
+}

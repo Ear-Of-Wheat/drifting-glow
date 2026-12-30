@@ -1,0 +1,44 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+
+# Dependencies
+node_modules/
+
+# Build & release artifacts
+dist/
+dist-ssr/
+release/
+release-win/
+_backup/
+output/
+004-王石凹村送温暖/
+浮屿折光_*.png
+
+# Android / Gradle build & local SDK config
+android/.gradle/
+android/build/
+android/app/build/
+android/capacitor-cordova-android-plugins/build/
+android/local.properties
+
+# Secrets & signing keys
+.env
+.env.*
+*.keystore
+*.jks
+*.p12
+*.pem
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?

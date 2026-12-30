@@ -1,0 +1,246 @@
+{
+  "id": "act1",
+  "title": "第一幕 · 青草旧驿",
+  "worldWidth": 4800,
+  "logicalHeight": 1080,
+  "groundY": 825,
+  "prologue": [
+    "冬天退去的时候，云海会吹来一阵很轻的风。",
+    "那些散落在远方的旧岛，会趁着风软，悄悄靠岸歇一会儿。",
+    "不必急着弄清它们从哪儿来，要去哪儿——",
+    "先提上风灯，替这片草坡记住今天的晨雾吧。"
+  ],
+  "assets": {
+    "outdoorBackgrounds": [
+      "assets/scenes/act1/act1_bg_part1.jpg",
+      "assets/scenes/act1/act1_bg_part2.jpg"
+    ],
+    "indoorBackground": "assets/scenes/act1/act1_indoor_post.jpg",
+    "maisui": {
+      "idle": "assets/characters/maisui/idle.png",
+      "walk": [
+        "assets/characters/maisui/walk_1.png",
+        "assets/characters/maisui/walk_2.png",
+        "assets/characters/maisui/walk_3.png",
+        "assets/characters/maisui/walk_4.png"
+      ],
+      "inspect": "assets/characters/maisui/inspect.png",
+      "sit": "assets/characters/maisui/sit.png",
+      "raiseLantern": "assets/characters/maisui/raise_lantern.png"
+    },
+    "lantern": "assets/characters/maisui/lantern.png",
+    "stele": "assets/items/stele_closeup.png",
+    "signpost": {
+      "post": "assets/items/signpost_post.png",
+      "plaque": "assets/items/signpost_plaque.png"
+    },
+    "skylarkNest": "assets/items/skylark_nest.png"
+  },
+  "keepsakes": [
+    {
+      "id": "keepsake_01",
+      "label": "青草拾遗 / 01",
+      "title": "褪色寄件单",
+      "description": "夹在旧邮筒缝里的一张寄件单，收件栏早已被晨露洇淡，只剩一枚压平的银杏叶，替寄信人留住了去年的秋天。",
+      "assetPath": "assets/scenes/act1/keepsakes/keepsake_01_receipt.jpg",
+      "journalEntryId": "memory_faded_dispatch_slip"
+    },
+    {
+      "id": "keepsake_02",
+      "label": "青草拾遗 / 02",
+      "title": "旧驿风向日志",
+      "description": "摊开的纸页上画满风纹与星位，最后一页写着：‘晨风起于东，归鸟向暖阳，唯有三指同心指向星辰落处，云桥方现。’",
+      "assetPath": "assets/scenes/act1/keepsakes/keepsake_02_windlog.jpg",
+      "journalEntryId": "memory_wind_log"
+    },
+    {
+      "id": "keepsake_03",
+      "label": "青草拾遗 / 03",
+      "title": "云海早班车票",
+      "description": "硬纸车票边角已经打过检票缺口，票面印着云海与八角星。大概曾有人在这里等过一班穿过晨雾的早风吧。",
+      "assetPath": "assets/scenes/act1/keepsakes/keepsake_03_ticket.jpg",
+      "journalEntryId": "memory_ticket"
+    },
+    {
+      "id": "keepsake_04",
+      "label": "青草拾遗 / 04",
+      "title": "云雀的初春信物",
+      "description": "三片带着微光的羽毛静静落在草窝旁，小云雀在暖融融的晨光里轻啾了一声，像是把整个初春的祝福都送给了麦穗。",
+      "assetPath": "assets/scenes/act1/keepsakes/keepsake_04_skylark.jpg",
+      "journalEntryId": "sketch_skylark_keepsake"
+    }
+  ],
+  "interactions": [
+    {
+      "id": "dandelion",
+      "scene": "outdoor",
+      "type": "healing",
+      "label": "吹一吹蒲公英",
+      "dialogue": ["绒球一松手，白伞就纷纷飞了起来。有一片金羽留在草尖，轻得像没落下来似的。"],
+      "effects": [{ "type": "dandelion_burst" }, { "type": "unlock_journal_entry", "id": "sound_meadow_wind" }, { "type": "collect_feather", "id": "feather_dandelion" }]
+    },
+    {
+      "id": "skylark",
+      "scene": "outdoor",
+      "type": "collectible",
+      "label": "给打盹的小云雀盖片落叶",
+      "keepsakeId": "keepsake_04",
+      "dialogue": ["麦穗把落叶搭在窝沿，给小云雀挡了挡风。它闭着眼啾了一声，窝边压着一片淡蓝的羽毛。"],
+      "effects": [{ "type": "cover_skylark" }, { "type": "unlock_journal_entry", "id": "sound_skylark" }, { "type": "collect_feather", "id": "feather_skylark" }]
+    },
+    {
+      "id": "bench",
+      "scene": "outdoor",
+      "type": "healing",
+      "label": "在旧木长椅上坐一会儿",
+      "dialogue": ["长椅晒得有些暖。风把草叶翻了个面，露出更浅的一层绿。"],
+      "effects": [
+        { "type": "sit" },
+        { "type": "spawn_light_butterflies", "afterSeconds": 5, "requiresContinuousSitting": true, "dialogue": ["几只光蝶落在椅背上。麦穗顺着它们的翅光看去，发现木缝里夹着一片绿羽。"] },
+        { "type": "collect_feather", "id": "feather_bench", "afterSeconds": 5, "requiresContinuousSitting": true }
+      ]
+    },
+    {
+      "id": "postbox",
+      "scene": "outdoor",
+      "type": "collectible",
+      "label": "轻轻摇一摇旧邮筒",
+      "keepsakeId": "keepsake_01",
+      "dialogue": ["邮筒里窸窣响了两下，掉出一片干银杏叶和一张褪色的寄件单。叶子正好遮住了寄件人的名字。"],
+      "effects": [{ "type": "drop_items", "ids": ["ginkgo_leaf", "faded_dispatch_slip"] }, { "type": "unlock_journal_entry", "id": "memory_faded_dispatch_slip" }]
+    },
+    {
+      "id": "abacus",
+      "scene": "indoor",
+      "type": "healing",
+      "label": "拨一拨木算盘",
+      "dialogue": ["算珠一颗颗碰到横梁上，嗒，嗒嗒。这样的声音，大概每天都有人听。"],
+      "effects": [{ "type": "play_abacus_click" }]
+    },
+    {
+      "id": "wind_log",
+      "scene": "indoor",
+      "type": "puzzle",
+      "label": "查看《旧驿风向日志》",
+      "keepsakeId": "keepsake_02",
+      "dialogue": [
+        "日志摊在木桌上。最后一页画着断桥边的石碑，墨迹淡得快要看不清了。",
+        "晨风起于东，归鸟向暖阳，唯有三指同心指向星辰落处，云桥方现。"
+      ],
+      "effects": [{ "type": "read_wind_log" }, { "type": "unlock_journal_entry", "id": "sketch_postbox" }, { "type": "unlock_journal_entry", "id": "memory_wind_log" }]
+    },
+    {
+      "id": "wall_ticket",
+      "scene": "indoor",
+      "type": "collectible",
+      "label": "查看墙上的《云海早班车票》",
+      "keepsakeId": "keepsake_03",
+      "dialogue": ["青草旧驿往雨檐书屋，晨雾散后发车。车票右下角有一行铅笔字：带一把伞，窗边的座位留给你。"],
+      "effects": [{ "type": "unlock_journal_entry", "id": "memory_ticket" }]
+    },
+    {
+      "id": "broken_bridge",
+      "scene": "outdoor",
+      "type": "healing",
+      "label": "在崖边望一望远处",
+      "dialogue": ["云从断桥底下流过去。再多站一会儿，远岛屋檐下那扇小窗就从雾里露了出来。"],
+      "effects": [{ "type": "unlock_journal_entry", "id": "sketch_broken_bridge" }]
+    }
+  ],
+  "puzzle": {
+    "windLogInteractionId": "wind_log",
+    "stele": {
+      "id": "stele",
+      "requiresRaisedLantern": true,
+      "symbols": ["太阳", "飞鸟", "八角星"],
+      "revealText": "暖光照到石碑上，太阳、飞鸟和八角星的刻痕先后亮了起来。"
+    },
+    "signposts": {
+      "signpost_1": { "angle": 90, "targetAngle": 0 },
+      "signpost_2": { "angle": 180, "targetAngle": 90 },
+      "signpost_3": { "angle": 270, "targetAngle": 180 }
+    },
+    "completionFlag": "act1_completed",
+    "completionText": "三座路牌静了下来。断桥外，一点一点的光接成了可以落脚的云桥。",
+    "featherCollection": {
+      "items": [
+        { "id": "feather_dandelion", "assetPath": "assets/items/feather_gold.png" },
+        { "id": "feather_skylark", "assetPath": "assets/items/feather_blue.png" },
+        { "id": "feather_bench", "assetPath": "assets/items/feather_green.png" }
+      ],
+      "rewardJournalEntryId": "sketch_skylark_keepsake"
+    }
+  },
+  "journalEntries": [
+    {
+      "id": "sketch_postbox",
+      "type": "sketch",
+      "title": "爬山虎旧邮亭",
+      "description": "爬山虎顺着门框绕了一圈。春天刚到，暗红的藤梢已经冒出了一对嫩芽。",
+      "unlocked": false,
+      "assetPath": "assets/scenes/act1/act1_bg_part1.jpg"
+    },
+    {
+      "id": "sketch_broken_bridge",
+      "type": "sketch",
+      "title": "断桥云岸",
+      "description": "断拱下的云缓缓流过，像一条忘了发出水声的河。",
+      "unlocked": false,
+      "assetPath": "assets/scenes/act1/act1_bg_part2.jpg"
+    },
+    {
+      "id": "sketch_skylark_keepsake",
+      "type": "sketch",
+      "title": "云雀的初春信物",
+      "description": "金羽、蓝羽和绿羽并排夹在纸页里。合上手账前，麦穗把它们的尖尖都朝向了春风来的地方。",
+      "unlocked": false,
+      "assetPath": "assets/scenes/act1/keepsakes/keepsake_04_skylark.jpg"
+    },
+    {
+      "id": "memory_faded_dispatch_slip",
+      "type": "memory",
+      "title": "褪色寄件单",
+      "description": "长长的地址只剩最后几个字还清晰：放在窗台上就好。",
+      "unlocked": false,
+      "assetPath": "assets/scenes/act1/keepsakes/keepsake_01_receipt.jpg"
+    },
+    {
+      "id": "memory_wind_log",
+      "type": "memory",
+      "title": "旧驿风向日志",
+      "description": "摊开的纸页上画满风纹与星位，最后一页写着：‘晨风起于东，归鸟向暖阳，唯有三指同心指向星辰落处，云桥方现。’",
+      "unlocked": false,
+      "assetPath": "assets/scenes/act1/keepsakes/keepsake_02_windlog.jpg"
+    },
+    {
+      "id": "memory_ticket",
+      "type": "memory",
+      "title": "云海早班车票",
+      "description": "青草旧驿往雨檐书屋，晨雾散后发车。车票背面还有一道浅浅的伞印。",
+      "unlocked": false,
+      "assetPath": "assets/scenes/act1/keepsakes/keepsake_03_ticket.jpg"
+    },
+    {
+      "id": "sound_meadow_wind",
+      "type": "sound",
+      "title": "青草坡的微风",
+      "description": "草叶相擦的声音很轻。停下来听，远处还有一阵风正往这边来。",
+      "unlocked": true,
+      "assetPath": "assets/scenes/act1/act1_bg_part1.jpg"
+    },
+    {
+      "id": "sound_skylark",
+      "type": "sound",
+      "title": "云雀的初春轻鸣",
+      "description": "落叶底下传来短短的一声啾，随后又安静了。小云雀大概还没睡够。",
+      "unlocked": false,
+      "assetPath": "assets/items/skylark_nest.png"
+    }
+  ],
+  "postcard": {
+    "frontImage": "assets/scenes/act1/postcard_act1.jpg",
+    "defaultMessage": "愿下一阵风吹来时，手里的麦苞风灯依然温柔明亮。",
+    "postmark": "青草旧驿 · 初春候风季",
+    "signature": "麦穗"
+  }
+}
