@@ -3,6 +3,8 @@
 > *A five-act watercolor narrative exploration & keepsake journal game.*
 > 一款 2D 手绘水彩风绘本解谜短篇游戏，五幕云海旅程，推荐横屏体验。
 
+![微光拾遗 · Drifting Glow 游戏预览](./docs/preview.jpg)
+
 提着麦苞风灯的小旅人「麦穗」从清晨的草坡启程，走过雨后的书屋、暮色云轨车站与深夜观星旧台，最终在破晓时分抵达微光归屿。放慢脚步，在没有催促的云海浮岛间收集风物素描、记忆残页、声音标本与旅途明信片。
 
 ---
