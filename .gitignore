@@ -12,9 +12,9 @@ dist-ssr/
 release/
 release-win/
 _backup/
-output/
-004-王石凹村送温暖/
-浮屿折光_*.png
+
+# Local Obsidian vault (keep in place, never push)
+麦穗的水彩设计/
 
 # Android / Gradle build & local SDK config
 android/.gradle/

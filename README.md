@@ -11,11 +11,11 @@
 
 ## ✦ 在线试玩与下载
 
-- **itch.io 在线试玩（Web）**：`https://your-username.itch.io/drifting-glow` *(发布后替换为实际链接)*
+- **itch.io 在线试玩（Web）**：https://ear-of-wheat.itch.io/drifting-glow
 - **桌面端 & 安卓端下载**：前往本仓库 [Releases](../../releases) 页面获取最新版本：
   - `game-web-v1.0.0.zip` — Web 正式版（可直接上传 itch.io HTML5 或静态托管）
   - `微光拾遗-v1.0.0-win-portable.exe` — Windows 便携桌面版（免安装，支持 `F11` 全屏）
-  - `微光拾遗-v1.0.2-android.apk` — Android 横屏沉浸版（手机 / 平板自适应）
+  - `微光拾遗-v1.0.3-android.apk` — Android 横屏沉浸版（手机 / 平板自适应）
 
 ---
 

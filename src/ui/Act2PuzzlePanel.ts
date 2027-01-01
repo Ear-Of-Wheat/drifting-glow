@@ -55,6 +55,7 @@ export class Act2PuzzlePanel {
   get visible(): boolean { return this.dialog.open; }
 
   open(kind: 'window' | 'books'): void {
+    this.endWipe();
     this.dialog.querySelector('h2')!.textContent = kind === 'window' ? '风灯拭窗' : '旧书归位';
     for (const section of this.dialog.querySelectorAll<HTMLElement>('[data-puzzle]')) {
       section.hidden = section.dataset.puzzle !== kind;
@@ -65,35 +66,46 @@ export class Act2PuzzlePanel {
   }
 
   close(): void {
+    this.endWipe();
     if (this.dialog.open) this.dialog.close();
-    this.brush = null;
     this.drag = null;
-    this.glass.classList.remove('wiping');
   }
 
   private bindWindow(): void {
     this.glass.addEventListener('pointerdown', event => {
-      if (!event.isPrimary || event.button !== 0) return;
+      if (this.brush || !event.isPrimary || event.button !== 0) return;
+      if (event.pointerType === 'touch') event.preventDefault();
       this.glass.setPointerCapture(event.pointerId);
       this.brush = { id: event.pointerId, x: event.clientX, y: event.clientY };
-      this.placeLight(event);
+      this.placeLight(event, this.glass.getBoundingClientRect());
       this.glass.classList.add('wiping');
     });
     this.glass.addEventListener('pointermove', event => {
-      if (this.brush?.id !== event.pointerId) return;
-      const distance = Math.hypot(event.clientX - this.brush.x, event.clientY - this.brush.y);
-      this.brush.x = event.clientX;
-      this.brush.y = event.clientY;
-      this.placeLight(event);
+      const previous = this.brush;
+      if (previous?.id !== event.pointerId) return;
+      const { clientX: x, clientY: y, pointerType } = event;
       const bounds = this.glass.getBoundingClientRect();
-      if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) return;
-      this.wipe(Math.min(70, distance) / (bounds.width * 2.35));
+      this.brush = { id: event.pointerId, x, y };
+      if (!bounds.width || !bounds.height) return;
+      this.placeLight(event, bounds);
+      const inside = (x: number, y: number) =>
+        x >= bounds.left && x <= bounds.right && y >= bounds.top && y <= bounds.bottom;
+      if (pointerType === 'touch') {
+        event.preventDefault();
+        if (!inside(x, y) && !inside(previous.x, previous.y)) return;
+        const clampX = (x: number) => Math.max(bounds.left, Math.min(bounds.right, x));
+        const clampY = (y: number) => Math.max(bounds.top, Math.min(bounds.bottom, y));
+        // Touch events can report an entire swipe in a single move.
+        const distance = Math.hypot(clampX(x) - clampX(previous.x), clampY(y) - clampY(previous.y));
+        this.wipe(distance / (bounds.width * 2.35));
+      } else if (inside(x, y)) {
+        const distance = Math.hypot(x - previous.x, y - previous.y);
+        this.wipe(Math.min(70, distance) / (bounds.width * 2.35));
+      }
     });
     for (const name of ['pointerup', 'pointercancel', 'lostpointercapture'] as const) {
       this.glass.addEventListener(name, event => {
-        if (this.brush?.id !== event.pointerId) return;
-        this.brush = null;
-        this.glass.classList.remove('wiping');
+        if (this.brush?.id === event.pointerId) this.endWipe();
       });
     }
     this.glass.addEventListener('keydown', event => {
@@ -103,10 +115,21 @@ export class Act2PuzzlePanel {
     });
   }
 
-  private placeLight(event: PointerEvent): void {
-    const bounds = this.glass.getBoundingClientRect();
-    this.glass.style.setProperty('--wipe-x', `${event.clientX - bounds.left}px`);
-    this.glass.style.setProperty('--wipe-y', `${event.clientY - bounds.top}px`);
+  private endWipe(): void {
+    const brush = this.brush;
+    if (!brush) return;
+    this.brush = null;
+    this.glass.classList.remove('wiping');
+    if (this.glass.hasPointerCapture(brush.id)) this.glass.releasePointerCapture(brush.id);
+  }
+
+  private placeLight(event: PointerEvent, bounds: DOMRect): void {
+    if (!bounds.width || !bounds.height) return;
+    // The glass is a DOM button. Its mask and light use the unscaled padding box.
+    const x = (event.clientX - bounds.left) * this.glass.offsetWidth / bounds.width - this.glass.clientLeft;
+    const y = (event.clientY - bounds.top) * this.glass.offsetHeight / bounds.height - this.glass.clientTop;
+    this.glass.style.setProperty('--wipe-x', `${x}px`);
+    this.glass.style.setProperty('--wipe-y', `${y}px`);
   }
 
   private wipe(amount: number): void {

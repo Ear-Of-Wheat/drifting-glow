@@ -1,5 +1,7 @@
 # 《微光拾遗（Drifting Glow）》技术架构规范（ARCHITECTURE）
 
+> **归档说明**：本文档为 V0.1 核心渲染与长卷架构设计稿。v1.0 正式版在此基础上新增了 16:9 电影定镜双层遮罩架构、跨幕共享手账、Electron 桌面端与 Capacitor Android 端封装，整体概览请参见 [README.md](../README.md)。
+
 ## 1. 跨端适配策略：定高变宽（Fixed Height, Dynamic Width）
 
 - **主长卷适配**：采用 **定高变宽（Fixed Height `1080px`, Dynamic Width）** 策略。
